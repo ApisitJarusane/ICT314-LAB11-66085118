@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}แบบฟอร์มลงทะเบียนลูกค้า{% endblock %}
+
+{% block content %}
+<div class="position-relative mb-4">
+    <img src="https://picsum.photos/1200/400" class="img-fluid rounded shadow" style="filter: brightness(60%);">
+    <h2 class="position-absolute top-50 start-50 translate-middle text-white fw-bold text-center w-100">
+        ยินดีต้อนรับสู่เว็บไซต์ Syntech Store
+    </h2>
+</div>
+
+<div class="form-box shadow-sm p-4 rounded bg-light" style="max-width: 500px; margin: 0 auto;">
+    <div class="form-header h4 text-center mb-4 fw-bold">แบบฟอร์มลงทะเบียนลูกค้า</div>
+    <div class="form-body">
+        <form method="post" action="/form/">
+            {% csrf_token %}
+            <div class="mb-3 text-start">
+                <label class="form-label small fw-bold text-muted">ชื่อ-นามสกุล</label>
+                <input type="text" class="form-control" name="name" placeholder="กรุณากรอกชื่อ-นามสกุล" required>
+            </div>
+            <div class="mb-3 text-start">
+                <label class="form-label small fw-bold text-muted">อายุ</label>
+                <input type="number" class="form-control" name="age" placeholder="กรอกข้อมูลอายุเป็นตัวเลข" required>
+            </div>
+            <div class="mb-3 text-start">
+                <label class="form-label small fw-bold text-muted">เพศ</label>
+                <select class="form-select" name="gender">
+                    <option value="ชาย">ชาย</option>
+                    <option value="หญิง">หญิง</option>
+                    <option value="LGBTQ+">LGBTQ+</option>
+                </select>
+            </div> 
+            <div class="mb-3 text-start">
+                <label class="form-label small fw-bold text-muted">เบอร์โทรศัพท์</label>
+                <input type="text" class="form-control" name="phone" placeholder="กรุณากรอกเบอร์โทรศัพท์" required>
+            </div>
+
+            <div class="d-flex gap-2 justify-content-center mt-4"> 
+                <button type="submit" class="btn flex-fill text-white" style="background-color: #FF69B4; border: none;">
+                    ลงทะเบียน
+                </button>
+                <button type="reset" class="btn flex-fill text-white" style="background-color: #FD7E14; border: none;">
+                    ล้างข้อมูล
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

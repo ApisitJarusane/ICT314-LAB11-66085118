@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block title %}หน้าแรก{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+  <!-- Hero Section -->
+  <div class="p-4 mb-4 bg-light rounded shadow-sm text-center">
+    <h1 class="fw-bold">ยินดีต้อนรับสู่เว็บไซต์รายวิชา ICT314</h1>
+    <p class="text-muted">การพัฒนาเว็บแอปพลิเคชันด้วย Django และ Bootstrap</p>
+  </div>
+
+  <!-- Card Section -->
+  <div class="row g-3 mb-4">
+    <div class="col-md-4">
+      <div class="card shadow-sm h-100">
+        <img src="https://cdn.prod.website-files.com/619cb4782095e30d37ddc385/64a983eed92cf06a0089ba42_how-to-start-your-own-tshirt-business.jpg" class="card-img-top">
+        <div class="card-body text-center">
+          <h5 class="card-title">สินค้า</h5>
+          <p class="card-text">รายละเอียดสินค้า</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card shadow-sm h-100">
+        <img src="https://ap-southeast-2-seek-apac.graphassets.com/AEzBCRO50TYyqbV6XzRDQz/8w9abHeRdmG9lToSnn2w" class="card-img-top">
+        <div class="card-body text-center">
+          <h5 class="card-title">บริการ</h5>
+          <p class="card-text">รายละเอียดบริการ</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card shadow-sm h-100">
+        <img src="https://i0.wp.com/www.omdcontractor.com/wp-content/uploads/2022/11/%E0%B8%A3%E0%B8%B1%E0%B8%9A%E0%B8%AD%E0%B8%AD%E0%B8%81%E0%B9%81%E0%B8%9A%E0%B8%9A%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%AA%E0%B8%B7%E0%B9%89%E0%B8%AD%E0%B8%9C%E0%B9%89%E0%B8%B28.webp?fit=1024%2C768&ssl=1" class="card-img-top">
+        <div class="card-body text-center">
+          <h5 class="card-title">เกี่ยวกับเรา</h5>
+          <p class="card-text">ข้อมูลเกี่ยวกับเว็บไซต์</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- Google Map -->
+  <h4 class="mt-4 mb-3">แสดงแผนที่ Google Map</h4>
+  <div class="ratio ratio-16x9 shadow rounded mb-4">
+    <iframe src="https://www.google.com/maps?q=Bangkok&output=embed"></iframe>
+  </div>
+
+  <!-- Table Section -->
+  <h3 class="mb-3">
+    <i class="bi bi-people-fill"></i> รายชื่อผู้ลงทะเบียน
+  </h3>
+
+  <a href="{% url 'form' %}" class="btn btn-success mb-3">
+    + เพิ่มข้อมูล
+  </a>
+
+  <div class="table-responsive shadow rounded">
+    <table class="table table-bordered table-hover align-middle mb-0">
+      <thead class="table-dark text-center">
+        <tr>
+          <th>ชื่อ-นามสกุล</th>
+          <th>อายุ</th>
+          <th>เพศ</th>
+          <th>เบอร์โทรศัพท์</th>
+          <th>วันที่เพิ่ม</th>
+          <th>จัดการ</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for person in all_person %}
+        <tr>
+          <td>{{ person.name }}</td>
+          <td class="text-center">{{ person.age }}</td>
+          <td class="text-center">{{ person.gender }}</td>
+          <td>{{ person.phone }}</td>
+          <td class="text-center">
+            {{ person.created_at|date:"d/m/Y H:i" }}
+          </td>
+          <td class="text-center">
+            <div class="d-flex gap-2 justify-content-center">
+              <a href="{% url 'edit' person.id %}"
+                 class="btn btn-warning btn-sm">
+                 แก้ไข
+              </a>
+              <a href="{% url 'delete' person.id %}"
+                 class="btn btn-danger btn-sm"
+                 onclick="return confirm('ยืนยันการลบข้อมูล?')">
+                 ลบ
+              </a>
+            </div>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="6" class="text-center text-muted py-4">
+            ยังไม่มีข้อมูลผู้ลงทะเบียน
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+
+    </table>
+  </div>
+
+</div>
+
+{% endblock %}

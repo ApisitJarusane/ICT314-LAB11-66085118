@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}
+เกี่ยวกับเรา
+{% endblock %}
+
+{% block extra_css %}
+<style>
+/* หัวข้อ */
+h2{
+    text-align:center;
+    color:#2c3e50;
+    margin-top:20px;
+}
+
+/* Gallery Grid */
+.gallery{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap:15px;
+    margin-top:30px;
+}
+
+/* รูปภาพ */
+.gallery img{
+    width:100%;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+    transition:0.3s;
+}
+
+.gallery img:hover{
+    transform:scale(1.05);
+}
+</style>
+{% endblock %}
+
+{% block content %}
+
+<h2>เกี่ยวกับเรา (Gallery)</h2>
+<p class="text-center text-muted">
+     Gallery 
+</p>
+
+<div class="gallery">
+    <img src="https://static.srpcdigital.com/styles/1037xauto/public/2024-11/856961_0.jpeg.webp">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTLiwi7nvKRfr-o_18CNpTYc7Vz8_WGZlKysA&s">
+    <img src="https://www.retailtouchpoints.com/wp-content/uploads/2023/05/uniqlo.jpg">
+    <img src="https://insideretail.asia/wp-content/uploads/2020/09/UNIQLO-Westgate-Roadside-Store-1.jpg">
+    <img src="https://offloadmedia.feverup.com/barcelonasecreta.com/wp-content/uploads/2017/08/09111622/uniqlo2portada-1024x597.jpg">
+    <img src="https://icrvb3jy.xinmedia.com/solomo/article/0/6/a/06aab5d6-92ee-4848-b31b-d80a1fa3b4e0.jpeg">
+</div>
+
+{% endblock %}
